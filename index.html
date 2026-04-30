@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>景德镇 2026.05.03-05.05 丝滑版旅行攻略</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --paper: #fffdf9;
+      --ink: #18222f;
+      --muted: #66717d;
+      --line: #ddd4c8;
+      --accent: #975e2b;
+      --accent-2: #31556e;
+      --good: #2d6a4f;
+      --warn: #b26a00;
+      --bad: #b23a48;
+      --shadow: 0 18px 48px rgba(24, 34, 47, 0.08);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(151, 94, 43, 0.08), transparent 28%),
+        linear-gradient(180deg, #faf7f2 0%, #f2ede6 100%);
+      line-height: 1.65;
+    }
+
+    a { color: var(--accent-2); }
+    .page {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 28px 22px 80px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(24, 34, 47, 0.96), rgba(49, 85, 110, 0.92));
+      color: #f7f4ef;
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 36px 34px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -100px;
+      top: -80px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.86);
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-sub {
+      max-width: 760px;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.84);
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 14px 16px;
+      min-height: 102px;
+    }
+
+    .hero-stat .label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.66);
+      margin-bottom: 8px;
+    }
+
+    .hero-stat .value {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hero-stat .note {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 14px;
+      z-index: 20;
+      margin: 18px 0 26px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(255, 253, 249, 0.9);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 28px rgba(24, 34, 47, 0.08);
+      border: 1px solid rgba(221, 212, 200, 0.9);
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(151, 94, 43, 0.07);
+    }
+
+    .section {
+      margin-top: 26px;
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid rgba(221, 212, 200, 0.92);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .section h2 {
+      font-size: 28px;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .grid-2, .grid-3 {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .card, .mini-card, .timeline-card, .food-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .mini-card { padding: 16px; }
+
+    .tag-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(49, 85, 110, 0.08);
+      color: var(--accent-2);
+    }
+
+    .tag.good { background: rgba(45, 106, 79, 0.10); color: var(--good); }
+    .tag.warn { background: rgba(178, 106, 0, 0.12); color: var(--warn); }
+    .tag.bad { background: rgba(178, 58, 72, 0.10); color: var(--bad); }
+
+    .key-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .key-list li + li,
+    .compact-list li + li {
+      margin-top: 8px;
+    }
+
+    .compact-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .notice {
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      background: rgba(151, 94, 43, 0.06);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: #493526;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      background: var(--paper);
+    }
+
+    th, td {
+      padding: 14px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      background: #f3ece3;
+      font-size: 13px;
+      color: #5d4f43;
+    }
+
+    .time-blocks {
+      display: grid;
+      gap: 16px;
+    }
+
+    .day-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .day-head h3 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .day-meta {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 360px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .time {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--accent-2);
+      padding-top: 2px;
+    }
+
+    .event {
+      background: #fcfaf6;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 14px 12px;
+    }
+
+    .event h4 {
+      font-size: 17px;
+      margin-bottom: 7px;
+    }
+
+    .meta-line {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 8px 0 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .meta-line span {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(24, 34, 47, 0.05);
+    }
+
+    .food-card h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .food-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .cols {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: start;
+    }
+
+    .quote-box {
+      border-left: 4px solid var(--accent-2);
+      background: rgba(49, 85, 110, 0.06);
+      padding: 14px 16px;
+      border-radius: 0 14px 14px 0;
+      font-size: 14px;
+      color: #284052;
+    }
+
+    .quote-box strong {
+      color: var(--ink);
+    }
+
+    .sim-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .sim-card {
+      background: linear-gradient(180deg, #fffdfa 0%, #f8f3ed 100%);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .sim-card h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .source-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .source-list li + li { margin-top: 10px; }
+
+    .footer-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .cols,
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .day-head {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page { padding: 18px 14px 60px; }
+      .hero, .section { padding: 20px; }
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .time { padding-top: 0; }
+      .top-nav { top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero" id="top">
+      <div class="eyebrow">景德镇 2026 旅行执行版 / 以 2026-04-30 公开信息校对</div>
+      <h1>景德镇 2026.05.03-05.05<br>我和 Ruby 的丝滑版攻略</h1>
+      <p class="hero-sub">
+        这不是“景点罗列版”攻略，而是按你们真实日期和五一档客流重排后的执行版：
+        从 <strong>长沙南出发</strong>，落到 <strong>2晚3天</strong> 的实际窗口里，主打少折返、少赌运气、夜场可用、预约可控、吃住不踩雷。
+      </p>
+      <div class="hero-grid">
+        <div class="hero-stat">
+          <div class="label">推荐住宿</div>
+          <div class="value">陶溪川附近</div>
+          <div class="note">以晚间步行可回酒店为硬条件</div>
+        </div>
+        <div class="hero-stat">
+          <div class="label">主线景点</div>
+          <div class="value">御窑 / 陶博 / 雕塑瓷厂</div>
+          <div class="note">三宝村做可选替换，不进标准版主线</div>
+        </div>
+        <div class="hero-stat">
+          <div class="label">城内交通</div>
+          <div class="value">打车 + 步行</div>
+          <div class="note">五一不强推双人电动车硬跑全城</div>
+        </div>
+        <div class="hero-stat">
+          <div class="label">现在要锁</div>
+          <div class="value">酒店 / 车票 / 陶博预约</div>
+          <div class="note">5月3日是周日，5月5日是周二，仍在五一高峰带</div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="top-nav" aria-label="攻略导航">
+      <a href="#summary">先看结论</a>
+      <a href="#booking">预约清单</a>
+      <a href="#trains">车次建议</a>
+      <a href="#itinerary">逐日行程</a>
+      <a href="#food">吃什么</a>
+      <a href="#transport">怎么移动</a>
+      <a href="#simulation">代入模拟</a>
+      <a href="#sources">校验来源</a>
+    </nav>
+
+    <section class="section" id="summary">
+      <h2>先看结论</h2>
+      <p class="section-intro">
+        这版路线是从“小红书真实评论”和“五一公开信息”一起反推出来的，不追求景点数量，追求执行时不会卡壳。
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="tag-row">
+            <span class="tag good">保留</span>
+            <span class="tag">高置信主线</span>
+          </div>
+          <h3>标准丝滑版</h3>
+          <ul class="key-list">
+            <li><strong>5月3日（周日）</strong>：长沙南出发 -> 景德镇北 -> 入住陶溪川 -> 早晚饭二选一 -> <strong>陶阳里 / 御窑博物院夜场</strong></li>
+            <li><strong>5月4日（周一）</strong>：<strong>中国陶瓷博物馆</strong> -> 午饭 -> <strong>雕塑瓷厂</strong> -> 晚饭 -> <strong>陶溪川五一活动段</strong></li>
+            <li><strong>5月5日（周二）</strong>：慢早餐 / 补买伴手礼 / 提前回站，保留充足返程缓冲</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="tag-row">
+            <span class="tag warn">不放主线</span>
+            <span class="tag">但可替换</span>
+          </div>
+          <h3>为什么先不塞三宝村</h3>
+          <ul class="key-list">
+            <li>你们给出的真实时间窗已经变成 <strong>2晚3天</strong>，但五一期间城市路况和客流都更复杂。</li>
+            <li>小红书评论里反复出现“<strong>景德镇打车不算稳定、交通节奏一般</strong>”这一点，主线必须压缩片区。</li>
+            <li>三宝村更适合“拍照半天 + 慢逛 + 咖啡 + 好天气”，对这次标准版来说性价比不如御窑夜场和陶博。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="notice" style="margin-top:16px;">
+        <strong>这版不是偷懒，而是主动做减法。</strong>
+        你们这次从长沙中转进景德镇，不适合把“三宝村、古窑、浮梁、瑶里”全塞进去。那样会立刻从“落地丝滑”变成“城市里不停换车”。
+      </div>
+    </section>
+
+    <section class="section" id="booking">
+      <h2>现在就要处理的预约 / 预定</h2>
+      <p class="section-intro">
+        按你们计划的 <strong>2026年5月3日出发、5月5日返程</strong> 来看，最重要的不是继续搜攻略，而是先把会卡行程的节点锁住。
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>项目</th>
+              <th>建议状态</th>
+              <th>你们对应日期</th>
+              <th>要点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>酒店</strong></td>
+              <td>今晚就定</td>
+              <td>入住 5/3，退房 5/5</td>
+              <td>优先锁 <strong>陶溪川步行 10 分钟内</strong>；小红书评论反复提到景德镇节假日房价波动大、哪怕非法定假期也建议提前订。</td>
+            </tr>
+            <tr>
+              <td><strong>长沙南 -> 景德镇北</strong></td>
+              <td>尽快买</td>
+              <td>5/3（周日）</td>
+              <td>优先选 <strong>南昌西同站中转</strong>，不要为了省几十分钟去赌跨站中转。</td>
+            </tr>
+            <tr>
+              <td><strong>景德镇北 -> 长沙南</strong></td>
+              <td>尽快买</td>
+              <td>5/5（周二）</td>
+              <td>返程建议也锁 <strong>南昌西同站中转</strong>，并且至少预留 20-40 分钟换乘。</td>
+            </tr>
+            <tr>
+              <td><strong>中国陶瓷博物馆</strong></td>
+              <td>必须预约</td>
+              <td>建议约 5/4</td>
+              <td>2026 五一公告写明 <strong>5/1-5/5 开放到 20:00</strong>，并执行预约；按公开口径，门票 <strong>提前 5 天（含当日）</strong> 分三批放票，时间为 <strong>08:00 / 12:00 / 20:00</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>御窑博物院</strong></td>
+              <td>建议预约</td>
+              <td>建议约 5/3 夜场</td>
+              <td>官网长期信息写明法定节假日照常开放；近次官方公告口径是 <strong>提前 2-3 天预约</strong>。5/3 夜场不要赌现场名额，<strong>从 5/1 开始盯公众号</strong> 最稳。</td>
+            </tr>
+            <tr>
+              <td><strong>陶艺体验</strong></td>
+              <td>可不约</td>
+              <td>本版不强塞</td>
+              <td>这次主线已经够满，若你们临时很想做，建议只选 <strong>1.5 小时内可完成的拉坯 / 手作体验</strong>，并放在陶溪川周边，不要跨城专门跑。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="mini-card">
+          <div class="tag-row"><span class="tag good">今晚必做</span></div>
+          <ul class="compact-list">
+            <li>定 <strong>5/3-5/5</strong> 的酒店，锁在 <strong>陶溪川附近</strong>。</li>
+            <li>把去程和回程都先按 <strong>南昌西同站中转</strong> 思路选一版。</li>
+            <li>今天就去蹲 <strong>中国陶瓷博物馆</strong> 的可约日期和时段。</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <div class="tag-row"><span class="tag warn">5月1日要做</span></div>
+          <ul class="compact-list">
+            <li>开始刷 <strong>御窑博物院</strong> 预约入口。</li>
+            <li>确认陶溪川五一活动当天时段；不同公开稿里有 <strong>16:00-22:00</strong> 和 <strong>17:00-21:30</strong> 两种版本，<strong>17:00 后去最稳</strong>。</li>
+            <li>如果想把三宝村塞进替换版，就在 5 月 1 日前决定，不然你们现场会一直摇摆。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="trains">
+      <h2>从长沙南怎么去，怎么回</h2>
+      <p class="section-intro">
+        公开可查的近期班表里，长沙到景德镇常见是 <strong>南昌西中转</strong>。五一实际余票和加开仍以 12306 为准，但路线选择逻辑已经很明确：<strong>宁可同站中转，也别贪跨站换乘</strong>。
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="tag-row">
+            <span class="tag good">去程建议</span>
+            <span class="tag">5月3日 周日</span>
+          </div>
+          <h3>优先思路：中午到景德镇，夜场刚好接上</h3>
+          <ul class="key-list">
+            <li><strong>参考方案 A</strong>：长沙南 <strong>11:06</strong> -> 南昌西 <strong>12:33</strong>，同站转车；南昌西 <strong>13:13</strong> -> 景德镇北 <strong>15:38</strong>。</li>
+            <li><strong>参考方案 B</strong>：长沙南 <strong>10:20</strong> -> 南昌西 <strong>11:49</strong>；南昌西 <strong>13:13</strong> -> 景德镇北 <strong>15:38</strong>。</li>
+            <li>这两组的共同好处：<strong>抵达后不赶白天闭馆点</strong>，直接把第一晚交给御窑夜场，行程最顺。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="tag-row">
+            <span class="tag good">回程建议</span>
+            <span class="tag">5月5日 周二</span>
+          </div>
+          <h3>优先思路：下午从容回站，不把最后一天逼太满</h3>
+          <ul class="key-list">
+            <li><strong>参考方案 A</strong>：景德镇北 <strong>15:53</strong> -> 南昌西 <strong>18:18</strong>；南昌西 <strong>18:42</strong> -> 长沙南 <strong>20:09</strong>。</li>
+            <li><strong>参考方案 B</strong>：景德镇北 <strong>15:53</strong> -> 南昌西 <strong>18:18</strong>；南昌西 <strong>19:09</strong> -> 长沙南 <strong>20:28</strong>。</li>
+            <li>核心原则：<strong>5月5日 14:00 前到景德镇北站</strong>，别把返程建立在节假日城区最后一跳完全准点上。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="notice" style="margin-top:16px;">
+        <strong>为什么我不推荐“更极限”的车？</strong>
+        因为你们这次要的是实际出行，不是刷成就。景德镇五一期间已有官方交通管制和临时旅游公交信息，再叠加小红书里对网约车体验的负反馈，最后一天必须给自己留冗余。
+      </div>
+    </section>
+
+    <section class="section" id="itinerary">
+      <h2>逐日执行版行程</h2>
+      <p class="section-intro">
+        下面这版按你们真实日期 <strong>2026年5月3日（周日）-5月5日（周二）</strong> 编排，默认住宿点在陶溪川附近，城内主交通为 <strong>打车 + 步行</strong>。
+      </p>
+
+      <div class="time-blocks">
+        <div class="timeline-card">
+          <div class="day-head">
+            <div>
+              <h3>Day 1 · 5月3日 周日</h3>
+              <p class="day-meta">关键词：进城不赶白天馆，直接吃掉第一晚最值钱的夜场。</p>
+            </div>
+            <div class="tag-row">
+              <span class="tag good">重点：御窑夜场</span>
+              <span class="tag">住陶溪川</span>
+            </div>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="time">11:06-15:38</div>
+              <div class="event">
+                <h4>长沙南出发，南昌西中转，抵达景德镇北</h4>
+                <div class="meta-line">
+                  <span>建议走同站中转</span>
+                  <span>全程约 4.5 小时</span>
+                </div>
+                <p>这段不要设计景点，目标只有一个：<strong>下午平稳到城里</strong>。景德镇的第一天最值钱的不是白天跑点，而是把夜场质量拉满。</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="time">15:40-16:25</div>
+              <div class="event">
+                <h4>景德镇北站 -> 陶溪川附近酒店，先放行李</h4>
+                <div class="meta-line">
+                  <span>打车约 6-7 km</span>
+                  <span>正常 15-20 分钟</span>
+                </div>
+                <p>这一步不要省。先把行李放掉，你们后面无论是去吃饭还是去御窑，体感都会立刻轻一档。</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="time">17:10-18:20</div>
+              <div class="event">
+                <h4>早点吃晚饭，避开“去晚了售罄”</h4>
+                <div class="meta-line">
+                  <span>首选：回家吃饭 / 欧记大排档</span>
+                  <span>不要拖到 20:00 后</span>
+                </div>
+                <p>小红书里对 <strong>欧记大排档</strong> 的有效信息之一，就是“<strong>去晚了很多菜会售罄</strong>”。所以第一天别搞“逛完再吃”，应该反过来：先吃，再去夜场。</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="time">18:40-21:20</div>
+              <div class="event">
+                <h4>陶溪川 / 酒店 -> 陶阳里 + 御窑博物院夜场</h4>
+                <div class="meta-line">
+                  <span>打车约 5-6 km</span>
+                  <span>车程约 15-20 分钟</span>
+                  <span>御窑公开口径至 22:00</span>
+                </div>
+                <p><strong>这是 Day 1 的核心。</strong> 你们第一天到城里通常已经是下午，不适合再硬冲白天闭馆点；但御窑夜场刚好能接住这个时间段，而且夜景和老城氛围值回票价。</p>
+                <ul class="compact-list">
+                  <li>19:00 前到，既能拍到天还没全黑的过渡光线，也不至于太晚。</li>
+                  <li>如果现场拥挤，就先逛外场和街巷，再进核心馆区。</li>
+                  <li>这里不建议再临时加奶茶、加咖啡、加小吃绕路，夜场结束后直接回酒店最好。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="time">21:20-22:00</div>
+              <div class="event">
+                <h4>回陶溪川附近休息</h4>
+                <div class="meta-line">
+                  <span>打车返程</span>
+                  <span>为 Day 2 早场养精力</span>
+                </div>
+                <p>第一天最怕的是“到酒店太晚，第二天起不来”。这版故意不把夜宵排进去，就是为了让第二天的陶博时段可控。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-card">
+          <div class="day-head">
+            <div>
+              <h3>Day 2 · 5月4日 周一</h3>
+              <p class="day-meta">关键词：白天把馆和老厂区吃掉，晚上把陶溪川留给五一活动时段。</p>
+            </div>
+            <div class="tag-row">
+              <span class="tag good">重点：中国陶瓷博物馆</span>
+              <span class="tag good">重点：雕塑瓷厂</span>
+            </div>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="time">08:10-09:00</div>
+              <div class="event">
+                <h4>早餐 + 出发去中国陶瓷博物馆</h4>
+                <div class="meta-line">
+                  <span>建议 08:20 左右出门</span>
+                  <span>打车约 4-5 km</span>
+                  <span>车程约 12-18 分钟</span>
+                </div>
+                <p>陶博是这次唯一一个<strong>必须按预约节奏走</strong>的馆。五一公告写明 5/1-5/5 延长到晚 8 点，但我仍建议你们上午去，原因很简单：上午最稳，后面整天都不会被票务牵着走。</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="time">09:10-12:00</div>
+              <div class="event">
+                <h4>中国陶瓷博物馆</h4>
+                <div class="meta-line">
+                  <span>五一延长开放至 20:00</span>
+                  <span>建议完整留 2.5-3 小时</span>
+                </div>
+                <p>这不是“打个卡就走”的地方。景德镇如果只选一个最有城市解释力的馆，就是这里。你们在这里看明白，后面去雕塑瓷厂和买器物时，感受会更深，不会只剩“好看”。</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="time">12:15-13:30</div>
+              <div class="event">
+                <h4>午饭</h4>
+                <div class="meta-line">
+                  <span>首选：回家吃饭</span>
+                  <span>次选：就近本地炒菜馆</span>
+                </div>
+                <p>如果你们第一晚没吃到 <strong>回家吃饭</strong>，中午可以补上；如果第一晚已经吃过，那中午就近找本地炒菜馆更高效，不要为了“必须打卡某一家”再次穿城。</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="time">14:00-16:40</div>
+              <div class="event">
+                <h4>雕塑瓷厂慢逛 + 淘器物</h4>
+                <div class="meta-line">
+                  <span>打车约 4 km</span>
+                  <span>车程约 10-15 分钟</span>
+                  <span>建议留 2-3 小时</span>
+                </div>
+                <p>这里更适合你们在第二天下午来。小红书评论里对它的有效信息很稳定：<strong>喜欢小物件就能逛 2-3 小时，单纯看看 1 小时左右</strong>。你们这次是两个人一起去，下午来最容易逛出节奏，不急。</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="time">17:20-18:20</div>
+              <div class="event">
+                <h4>提前吃晚饭</h4>
+                <div class="meta-line">
+                  <span>首选：欧记大排档</span>
+                  <span>次选：高蜀蜀砂锅</span>
+                </div>
+                <p>Day 2 晚饭依然建议走“<strong>先吃，再逛</strong>”路线。这样到了陶溪川你们就是纯逛、纯买、纯拍，不用再焦虑什么时候去排队吃饭。</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="time">18:40-21:30</div>
+              <div class="event">
+                <h4>陶溪川五一活动时段 / 夜逛</h4>
+                <div class="meta-line">
+                  <span>从酒店步行或短打车回去</span>
+                  <span>公开活动稿有 16:00-22:00 / 17:00-21:30 两版</span>
+                </div>
+                <p>陶溪川最适合放在晚上，而且你们住在附近，体验是完整的：逛摊、买小件、走累了就回酒店，不需要为了最后一趴再打一程远车。这就是把酒店锁在陶溪川的价值。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-card">
+          <div class="day-head">
+            <div>
+              <h3>Day 3 · 5月5日 周二</h3>
+              <p class="day-meta">关键词：不把最后半天排成奔命，把返程顺滑放在第一位。</p>
+            </div>
+            <div class="tag-row">
+              <span class="tag good">重点：从容返程</span>
+              <span class="tag warn">三宝村只做替换</span>
+            </div>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="time">08:40-10:00</div>
+              <div class="event">
+                <h4>慢早餐 + 整理行李</h4>
+                <div class="meta-line">
+                  <span>不早起赶景点</span>
+                  <span>给前两天回体力</span>
+                </div>
+                <p>你们已经把景德镇这趟最重要的三块都吃到了：<strong>夜场御窑、陶博、雕塑瓷厂/陶溪川</strong>。最后一天没必要为了“多去一个点”把整趟节奏打碎。</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="time">10:00-11:30</div>
+              <div class="event">
+                <h4>补买伴手礼 / 回酒店周边再走一圈</h4>
+                <div class="meta-line">
+                  <span>默认留在陶溪川片区</span>
+                  <span>行李可先寄存前台</span>
+                </div>
+                <p>这段时间最适合做两件事：一是把前一天没下手的小件补齐，二是让你们不用拖着行李满城跑。真想加内容，也只建议加 <strong>酒店附近的短半径活动</strong>。</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="time">11:40-12:50</div>
+              <div class="event">
+                <h4>返程前最后一顿</h4>
+                <div class="meta-line">
+                  <span>可选：秋晚小吃 / 回家吃饭 / 就近本地馆子</span>
+                </div>
+                <p>这顿饭建议以“<strong>离酒店近、吃完好回去拿行李</strong>”为原则，不再跨片区。</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="time">13:10-14:00</div>
+              <div class="event">
+                <h4>回酒店拿行李，出发去景德镇北站</h4>
+                <div class="meta-line">
+                  <span>建议最晚 13:20 退房离店</span>
+                  <span>打车约 6-7 km / 15-20 分钟</span>
+                </div>
+                <p>这个缓冲必须保留。五一期间景德镇有官方旅游接驳和局部交通管制信息，最后一天下午再去赌“临时叫车 5 分钟就来”，很不值当。</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="time">15:53-20:09</div>
+              <div class="event">
+                <h4>景德镇北返程，南昌西中转回长沙南</h4>
+                <div class="meta-line">
+                  <span>推荐同站中转</span>
+                  <span>20:09 或 20:28 抵达长沙南</span>
+                </div>
+                <p>这时整趟行程就已经成立了：没有踩着闭馆线狂奔，也没有最后一天因为塞三宝村而满身疲惫冲回车站。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="food">
+      <h2>吃什么：只留高置信度信息</h2>
+      <p class="section-intro">
+        我把“营销感强、只在单帖里高频出现、评论区明显打架”的内容尽量剔掉了。下面保留的店，要么是多帖重复出现，要么是评论区有比较具体的实吃反馈。
+      </p>
+      <div class="grid-2">
+        <div class="food-card">
+          <div class="tag-row">
+            <span class="tag good">高频出现</span>
+            <span class="tag warn">有少量分歧</span>
+          </div>
+          <h3>回家吃饭</h3>
+          <div class="food-meta">适合：正餐 / 不想吃得太花哨 / 想稳一点</div>
+          <p>它是这次我保留在主线里的正餐店。原因不是“全网都夸”，而是：<strong>求推荐帖、2天1晚攻略帖、评论区实吃反馈</strong>都能看到它，而且有人把菜具体到鸡爪、排骨、小黄鱼、冷粉都说了。</p>
+          <div class="quote-box" style="margin-top:10px;">
+            <strong>评论侧重点：</strong>“好吃而且不扶额”“点的没有一个踩雷”。<br>
+            <strong>保留意见：</strong>也有评论明确给负反馈，所以我把它定义成“优先备选”，不是“唯一正确答案”。
+          </div>
+        </div>
+
+        <div class="food-card">
+          <div class="tag-row">
+            <span class="tag good">有效细节多</span>
+          </div>
+          <h3>欧记大排档</h3>
+          <div class="food-meta">适合：第二晚早点吃 / 想吃得更热闹一些</div>
+          <p>我保留它，主要因为小红书里出现了一个很有用的真实细节：<strong>“去晚了会售罄”</strong>。这类信息通常比空泛的“超好吃”更有价值，因为它能直接改变行程安排。</p>
+          <div class="quote-box" style="margin-top:10px;">
+            <strong>执行建议：</strong>把它放在 17:20-18:20 的早晚饭，而不是 20:30 之后。
+          </div>
+        </div>
+
+        <div class="food-card">
+          <div class="tag-row">
+            <span class="tag good">求助帖高赞点名</span>
+            <span class="tag">偏苍蝇馆</span>
+          </div>
+          <h3>秋晚小吃</h3>
+          <div class="food-meta">适合：最后一天 / 想吃更接地气一点</div>
+          <p>这家不是被精修探店帖推出来的，而是出现在“<strong>不要网红店，求本地馆子</strong>”的帖子里，且有较高赞同度。这个来源路径本身就更可信。</p>
+        </div>
+
+        <div class="food-card">
+          <div class="tag-row">
+            <span class="tag good">评论区即时反馈</span>
+          </div>
+          <h3>高蜀蜀砂锅</h3>
+          <div class="food-meta">适合：想吃热乎、想压缩决策成本</div>
+          <p>我保留它，是因为看到的是“<strong>刚刚吃完，好吃值得推荐</strong>”这种评论，而不是“全网都说好”。这类生活流反馈虽然不华丽，但对落地更有用。</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="mini-card">
+          <div class="tag-row"><span class="tag bad">剔除项</span></div>
+          <ul class="compact-list">
+            <li><strong>茶决决</strong>：评论里直接有人纠正“景德镇没有茶决决 / 信息不稳定”，不放主线。</li>
+            <li><strong>把所有网红店都照单全收</strong>：求本地馆子的评论区里，明确有人吐槽“笔记都说了不要网红店，还是有人库库推”。</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <div class="tag-row"><span class="tag warn">吃饭原则</span></div>
+          <ul class="compact-list">
+            <li>第一原则不是“某家必须打卡”，而是<strong>别为了吃再横穿一遍城市</strong>。</li>
+            <li>晚饭能提前就提前，特别是第二晚。</li>
+            <li>如果某家排队太夸张，直接切换同片区备选，不要死守。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="transport">
+      <h2>怎么移动，才不会在景德镇一直换车</h2>
+      <p class="section-intro">
+        小红书真实反馈里，“租电动车很方便”和“打车体验一般”这两件事是同时存在的。对你们这次 <strong>两个人、五一、从高铁中转进城</strong> 的情况，我不建议把全程建立在电动车上。
+      </p>
+      <div class="cols">
+        <div class="card">
+          <h3>这次主推荐：打车 + 步行</h3>
+          <ul class="key-list">
+            <li><strong>景德镇北站 -> 酒店</strong>：打车，别一上来就研究电动车。</li>
+            <li><strong>跨片区移动</strong>：打车。你们真正跨片区的只有几次：酒店到御窑、酒店到陶博、陶博到雕塑瓷厂、酒店到车站。</li>
+            <li><strong>片区内逛</strong>：步行。陶溪川、御窑、雕塑瓷厂都属于到了以后适合自己慢慢走的地方。</li>
+          </ul>
+          <div class="notice" style="margin-top:14px;">
+            景德镇 2026 五一已有官方旅游公交和部分交通管制安排。对第一次去的人来说，<strong>少做交通层面的创造性发挥</strong>，往往就是最顺的。
+          </div>
+        </div>
+        <div class="card">
+          <h3>什么时候才考虑租车 / 电动车</h3>
+          <ul class="key-list">
+            <li>如果你们两个人都熟悉双人电动车节奏，且 <strong>5月4日天气确认晴或多云</strong>，可以只把它作为 <strong>陶溪川周边短半径工具</strong>。</li>
+            <li>但我不建议用它承担 “酒店 -> 御窑 -> 陶博 -> 雕塑瓷厂 -> 车站” 这种跨片区任务。</li>
+            <li>原因不是它慢，而是 <strong>节假日陌生城市 + 预约时点 + 你们要带着买回来的器物和行李心态</strong>，打车更稳定。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-top:16px;">
+        <table>
+          <thead>
+            <tr>
+              <th>路段</th>
+              <th>推荐方式</th>
+              <th>参考距离 / 时间</th>
+              <th>为什么这么排</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>景德镇北站 -> 陶溪川</td>
+              <td>打车</td>
+              <td>约 6-7 km / 15-20 分钟</td>
+              <td>第一天先把人和行李落住，别从站里出来就折腾。</td>
+            </tr>
+            <tr>
+              <td>陶溪川 -> 御窑博物院</td>
+              <td>打车</td>
+              <td>约 5-6 km / 15-20 分钟</td>
+              <td>为了准时接夜场，打车最稳。</td>
+            </tr>
+            <tr>
+              <td>陶溪川 -> 中国陶瓷博物馆</td>
+              <td>打车</td>
+              <td>约 4-5 km / 12-18 分钟</td>
+              <td>早场要卡预约，少一层变量更好。</td>
+            </tr>
+            <tr>
+              <td>中国陶瓷博物馆 -> 雕塑瓷厂</td>
+              <td>打车</td>
+              <td>约 4 km / 10-15 分钟</td>
+              <td>中午后体力下降，别让中段交通再消耗情绪。</td>
+            </tr>
+            <tr>
+              <td>酒店 -> 景德镇北站</td>
+              <td>打车</td>
+              <td>约 6-7 km / 15-20 分钟</td>
+              <td>最后一天必须把返程稳定性放第一。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="simulation">
+      <h2>我和 Ruby 代入走一遍：这版到底顺不顺</h2>
+      <p class="section-intro">
+        下面不是摘要，是我按你要求做的“从头到尾代入模拟”。我专门检查了：会不会赶、会不会饿、会不会一直打车、最后会不会卡闭馆、以及场所是否大概率真开着。
+      </p>
+      <div class="sim-grid">
+        <div class="sim-card">
+          <h3>5月3日：到城里以后没有一秒是浪费的</h3>
+          <p>我和 Ruby 11 点左右从长沙南走，下午 3 点多到景德镇北。这个抵达时间最怕的是“白天馆已经尴尬，晚上又不知道干嘛”。这版直接把第一晚交给 <strong>御窑夜场</strong>，问题一下就解决了。</p>
+          <ul class="compact-list">
+            <li>先到酒店，身体状态会轻很多。</li>
+            <li>先吃饭，再去夜场，避免欧记售罄、也避免逛到 9 点才饿。</li>
+            <li>御窑公开信息对夜场友好，这一晚成立概率高。</li>
+          </ul>
+        </div>
+        <div class="sim-card">
+          <h3>5月4日：这天最好玩，也最像“来对了”</h3>
+          <p>上午先去陶博，看完以后再去雕塑瓷厂，逻辑是通的：先把“看懂景德镇”做了，再去逛器物和店。晚上住在陶溪川附近的价值会完全显出来，你们不用算最后一趟车，不用想回去怎么走，逛够了就回酒店。</p>
+          <ul class="compact-list">
+            <li>上午有预约约束，放最前面最稳。</li>
+            <li>下午的雕塑瓷厂不赶，也不压抑。</li>
+            <li>晚上陶溪川是自然收束，不是额外任务。</li>
+          </ul>
+        </div>
+        <div class="sim-card">
+          <h3>5月5日：不硬塞三宝村，反而整体更高级</h3>
+          <p>最后一天如果硬塞三宝村，最容易出现的画面就是：早上退房、行李寄存、赶去拍照、回来拿行李、再冲车站。看起来“多玩了一个点”，实际上会把整趟体验打碎。对我和 Ruby 来说，这种收益不值当。</p>
+          <ul class="compact-list">
+            <li>最后半天用来吃返程前一顿、补买小件，情绪是松的。</li>
+            <li>13 点多离店、14 点前后到站，返程就很踏实。</li>
+            <li>回程不狼狈，这趟旅行的完成度会更高。</li>
+          </ul>
+        </div>
+        <div class="sim-card">
+          <h3>我最终确认这版可落地的理由</h3>
+          <ul class="compact-list">
+            <li><strong>开门问题</strong>：御窑和陶博都用了公开开放信息，不是只抄网友口口相传。</li>
+            <li><strong>预约问题</strong>：最关键的陶博票已经单独拎出来；御窑也明确要求你们从 5 月 1 日开始盯。</li>
+            <li><strong>交通问题</strong>：全程只保留必要跨片区，不做多余横跳。</li>
+            <li><strong>吃饭问题</strong>：优先选“有具体评论细节”的店，而不是只看封面图好看。</li>
+            <li><strong>节奏问题</strong>：第一晚不空，第二天最满，第三天收住，这是最像真人旅游的节奏。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="notice" style="margin-top:16px;">
+        <strong>一句话总结模拟结果：</strong>
+        如果我是你，我会按这版直接出发；如果我是 Ruby，我也不会在第二天下午开始烦躁，更不会在最后一天拖着箱子追车。
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>三宝村替换版：只给想拍照的人</h2>
+      <p class="section-intro">
+        如果你和 Ruby 对“山野陶艺村、白墙、咖啡、拍照”特别有兴趣，可以把 <strong>5月5日上午</strong> 的慢节奏补位段替换成三宝村短打版。但这是 <strong>替换</strong>，不是叠加。
+      </p>
+      <div class="grid-2">
+        <div class="mini-card">
+          <div class="tag-row"><span class="tag warn">替换条件</span></div>
+          <ul class="compact-list">
+            <li>前两天体力正常，没有明显疲劳。</li>
+            <li>5月5日早上天气至少是阴到多云，不下雨。</li>
+            <li>你们愿意 08:30 左右就起。</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <div class="tag-row"><span class="tag bad">替换代价</span></div>
+          <ul class="compact-list">
+            <li>最后一天的“从容感”会下降。</li>
+            <li>打车变量会上升。</li>
+            <li>你们返程前吃饭和收纳器物的空间会被压缩。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sources">
+      <h2>这份攻略怎么校验出来的</h2>
+      <p class="section-intro">
+        我没有只看“封面图好看”的帖子。核心是三类来源一起交叉：<strong>小红书真实评论</strong>、<strong>官方 / 公共开放信息</strong>、<strong>公开可查的近期车次结构</strong>。
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>小红书重点参考</h3>
+          <ol class="source-list">
+            <li><a href="https://www.xiaohongshu.com/explore/69ccc54a000000001e00e64f" target="_blank" rel="noopener noreferrer">景德镇📍两天一晚旅游不虚“瓷”行（详细攻略）</a>：住陶溪川、租车 / 打车体验、御窑与陶博排序。</li>
+            <li><a href="https://www.xiaohongshu.com/explore/695f3e6b0000000022022a98" target="_blank" rel="noopener noreferrer">景德镇已回 消费观崩了。。。</a>：低消费正餐、住宿价格波动、打车负反馈。</li>
+            <li><a href="https://www.xiaohongshu.com/explore/698c18b3000000000b0107ac" target="_blank" rel="noopener noreferrer">景德镇这样逛超省心！不瞎绕路</a>：城市游玩片区结构。</li>
+            <li><a href="https://www.xiaohongshu.com/explore/696dfe91000000000b012a9a" target="_blank" rel="noopener noreferrer">景德镇的！大家评一评。。。。（无广合集）</a>：茶决决纠偏、高蜀蜀砂锅、回家吃饭分歧、牛骨粉本地性争议。</li>
+            <li><a href="https://www.xiaohongshu.com/explore/686611b20000000017032b53" target="_blank" rel="noopener noreferrer">求推荐景德镇好吃的餐馆（不要网红餐厅🙏🏻）</a>：秋晚小吃、回家吃饭、只留非营销感评论。</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>官方 / 公开信息参考</h3>
+          <ol class="source-list">
+            <li><a href="https://jxjdz.jxnews.com.cn/system/2026/04/01/031092342.shtml" target="_blank" rel="noopener noreferrer">2026 中国陶瓷博物馆清明开放公告</a>：开放和预约机制的最新公开口径。</li>
+            <li><a href="https://news.ifeng.com/c/8ivB7YqjPCK" target="_blank" rel="noopener noreferrer">景德镇中国陶瓷博物馆“五一”假期延长开放至晚上8点</a>：确认 5/1-5/5 延时开放。</li>
+            <li><a href="https://www.jdzyybwy.com/" target="_blank" rel="noopener noreferrer">景德镇御窑博物院官网</a>：法定节假日开放信息。</li>
+            <li><a href="https://jdz.gov.cn/zwzx/jrcd/t1051135.shtml" target="_blank" rel="noopener noreferrer">景德镇市政府：御窑博物院夜间开放公告</a>：确认晚间开放至 22:00 的长期口径。</li>
+            <li><a href="https://m.thepaper.cn/newsDetail_forward_30796695" target="_blank" rel="noopener noreferrer">陶溪川五一活动公开稿</a>：活动时段参考。</li>
+            <li><a href="https://jdz.wenming.cn/jwmsxf/202604/t20260430_8918180.html" target="_blank" rel="noopener noreferrer">景德镇“五一”交通和旅游专线信息</a>：五一期间交通组织参考。</li>
+            <li><a href="https://www.potteryworkshop.com.cn/cn/letiantaoshechuangyishiji/" target="_blank" rel="noopener noreferrer">乐天陶社创意市集官方说明</a>：周六市集已迁至双凤桥村，不默认在雕塑瓷厂。</li>
+            <li><a href="https://www.icauto.com.cn/checi/38295.html" target="_blank" rel="noopener noreferrer">长沙到景德镇高铁时刻公开查询页</a>：近期中转结构参考。</li>
+            <li><a href="https://www.icauto.com.cn/checi/29776.html" target="_blank" rel="noopener noreferrer">景德镇到长沙高铁时刻公开查询页</a>：近期返程结构参考。</li>
+          </ol>
+        </div>
+      </div>
+      <p class="footer-note">
+        说明：车次和预约规则都具有时效性。上面已经尽量按 <strong>2026年4月30日</strong> 能公开查到的最新口径处理，但你们最终下单和预约时，仍应以 <strong>12306 / 官方公众号 / 官方小程序</strong> 的实际页面为准。
+      </p>
+    </section>
+  </main>
+</body>
+</html>

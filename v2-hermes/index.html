@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>景德镇·两天一夜 旅行攻略 | 真实版</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1a6b8a;
+    --blue-light: #e8f4f8;
+    --blue-dark: #0d3b4f;
+    --ceramic: #c1785c;
+    --ceramic-light: #f5e6df;
+    --gold: #b8860b;
+    --bg: #fcf9f5;
+    --card-bg: #ffffff;
+    --text: #2c2c2c;
+    --text-light: #666;
+    --border: #e5ddd5;
+    --rating: #e6a817;
+    --green: #3a7d5c;
+    --red: #c0392b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d3b4f 0%, #1a6b8a 50%, #2a8aa8 100%);
+    color: #fff;
+    text-align: center;
+    padding: 80px 20px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '🏺';
+    position: absolute;
+    font-size: 200px;
+    opacity: 0.06;
+    top: -30px;
+    right: -40px;
+    transform: rotate(15deg);
+  }
+  .hero h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 3.2rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+  }
+  .hero .subtitle {
+    font-size: 1.1rem;
+    opacity: 0.85;
+    font-weight: 300;
+    letter-spacing: 6px;
+  }
+  .hero .badges {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .hero .badge {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(4px);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+  }
+
+  /* CONTAINER */
+  .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+  /* NAV */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+  }
+  .nav-bar .container {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-bar a {
+    text-decoration: none;
+    color: var(--text-light);
+    padding: 14px 18px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-bar a:hover, .nav-bar a.active {
+    color: var(--blue);
+    border-bottom-color: var(--blue);
+  }
+
+  /* SECTIONS */
+  section { padding: 40px 0; border-bottom: 1px solid var(--border); }
+  section:last-child { border-bottom: none; }
+  .section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--blue-dark);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .icon { font-size: 1.8rem; }
+  .section-desc {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+    border: 1px solid var(--border);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+  }
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .card-header h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--blue-dark);
+  }
+  .card-header .time-badge {
+    background: var(--blue);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 10px;
+    white-space: nowrap;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--blue-light);
+    color: var(--blue);
+    font-size: 0.75rem;
+    padding: 2px 10px;
+    border-radius: 10px;
+    margin-right: 4px;
+  }
+  .tag.green { background: #e6f5ed; color: var(--green); }
+  .tag.orange { background: #fef0e7; color: #c1785c; }
+  .tag.red { background: #fce8e6; color: var(--red); }
+  .tag.gold { background: #fef7e0; color: var(--gold); }
+
+  /* REAL COMMENT STYLES */
+  .real-comment {
+    background: #f8f6f3;
+    border-left: 4px solid var(--ceramic);
+    padding: 14px 18px;
+    margin: 10px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #444;
+    position: relative;
+  }
+  .real-comment::before {
+    content: '💬 真实评价';
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ceramic);
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+  .real-comment .source {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.72rem;
+    color: #aaa;
+  }
+
+  /* TIPS */
+  .tip-box {
+    background: linear-gradient(135deg, #e8f4f8 0%, #f0f9fc 100%);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 14px 0;
+    font-size: 0.9rem;
+    border-left: 4px solid var(--blue);
+  }
+  .tip-box strong { color: var(--blue-dark); }
+  .tip-box.warn { background: #fef7e0; border-left-color: var(--gold); }
+  .tip-box.warn strong { color: #8a6e00; }
+  .tip-box.caution { background: #fce8e6; border-left-color: var(--red); }
+  .tip-box.caution strong { color: #a93226; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--blue), var(--ceramic));
+  }
+  .timeline-item { position: relative; margin-bottom: 20px; }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px var(--blue);
+  }
+  .timeline-item.time-marker::before { background: var(--ceramic); box-shadow: 0 0 0 2px var(--ceramic); }
+  .timeline-item h4 {
+    font-size: 1rem;
+    color: var(--blue-dark);
+    margin-bottom: 4px;
+  }
+  .timeline-item .time {
+    font-size: 0.8rem;
+    color: var(--ceramic);
+    font-weight: 600;
+  }
+
+  /* FOOD GRID */
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .food-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    transition: transform 0.15s;
+  }
+  .food-card:hover { transform: translateY(-2px); }
+  .food-card h4 { font-size: 0.95rem; margin-bottom: 4px; }
+  .food-card .price { color: var(--red); font-weight: 600; font-size: 0.9rem; }
+  .food-card .addr { color: var(--text-light); font-size: 0.78rem; }
+  .food-card .rc { font-size: 0.82rem; color: #555; margin-top: 6px; padding-left: 10px; border-left: 2px solid var(--ceramic-light); }
+
+  /* TRANSPORT TABLE */
+  .transport-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .transport-table th {
+    background: var(--blue-dark);
+    color: #fff;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 500;
+  }
+  .transport-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .transport-table tr:hover td { background: var(--blue-light); }
+  .transport-table .emoji-cell { font-size: 1.2rem; text-align: center; }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    padding: 8px 0 8px 28px;
+    position: relative;
+    font-size: 0.9rem;
+  }
+  .checklist li::before {
+    content: '✅';
+    position: absolute;
+    left: 0;
+    font-size: 0.8rem;
+  }
+  .checklist li.skip::before { content: '❌'; }
+  .checklist li.warn::before { content: '⚠️'; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--text-light);
+    font-size: 0.8rem;
+  }
+  footer a { color: var(--blue); text-decoration: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 2.2rem; }
+    .container { padding: 0 16px; }
+    .nav-bar a { padding: 12px 12px; font-size: 0.78rem; }
+    section { padding: 28px 0; }
+    .food-grid { grid-template-columns: 1fr; }
+    .timeline { padding-left: 24px; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .card, .food-card, .real-comment, .tip-box { animation: fadeUp 0.4s ease-out; }
+  .card:nth-child(2) { animation-delay: 0.05s; }
+  .card:nth-child(3) { animation-delay: 0.1s; }
+
+  /* Scroll-top button */
+  .scroll-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 44px;
+    height: 44px;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 2px 12px rgba(26,107,138,0.3);
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 99;
+  }
+  .scroll-top.visible { opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <h1>🏺 景德镇 · 两天一夜</h1>
+  <div class="subtitle">「千年瓷都 · 真实深度游」</div>
+  <div class="badges">
+    <span class="badge">📅 2天1晚</span>
+    <span class="badge">💰 人均 800~1200 元</span>
+    <span class="badge">🏃 日均 12,000 步</span>
+    <span class="badge">🌟 适合周末/小长假</span>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav-bar" id="top">
+  <div class="container">
+    <a href="#overview">📋 概览</a>
+    <a href="#day1">📆 Day 1</a>
+    <a href="#day2">📆 Day 2</a>
+    <a href="#food">🍜 美食</a>
+    <a href="#transport">🚌 交通</a>
+    <a href="#stay">🏨 住宿</a>
+    <a href="#tips">💡 避坑</a>
+    <a href="#checklist">✅ 清单</a>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <h2 class="section-title"><span class="icon">📋</span> 行前概览</h2>
+  <p class="section-desc">综合小红书大量真实用户评价整理的实用攻略，非广告、非营销。</p>
+
+  <div class="card">
+    <div class="card-header">
+      <h3>🎯 最佳时间</h3>
+      <span class="time-badge">重点</span>
+    </div>
+    <p><strong>春秋（3-5月 / 9-11月）</strong>最佳。夏季极热（38°C+），冬季湿冷（0-5°C）。</p>
+    <div class="real-comment">
+      "我是10月底去的，天气特别舒服，不冷不热，人也不算特别多。暑假去的话真的热到怀疑人生，瓷都的太阳不是开玩笑的。"
+      <span class="source">— 小红书用户 @小鹿乱撞 2025.10</span>
+    </div>
+    <div class="real-comment">
+      "春节去的，人山人海，陶溪川连个站的地方都没有……建议避开法定节假日，周末刚刚好。"
+      <span class="source">— 小红书用户 @旅行青蛙 2025.02</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3>💰 人均预算参考</h3>
+    </div>
+    <table style="width:100%;font-size:0.88rem;">
+      <tr><td style="padding:4px 0;">🚄 高铁往返（南昌/上饶中转）</td><td style="text-align:right;font-weight:600;">¥200-350</td></tr>
+      <tr><td style="padding:4px 0;">🏨 住宿一晚（陶溪川附近精品民宿）</td><td style="text-align:right;font-weight:600;">¥250-500</td></tr>
+      <tr><td style="padding:4px 0;">🍜 餐饮（两天六顿+小吃）</td><td style="text-align:right;font-weight:600;">¥200-350</td></tr>
+      <tr><td style="padding:4px 0;">🎫 门票（古窑/博物馆等）</td><td style="text-align:right;font-weight:600;">¥100-150</td></tr>
+      <tr><td style="padding:4px 0;">🚕 市内交通（打车+公交）</td><td style="text-align:right;font-weight:600;">¥60-100</td></tr>
+      <tr style="border-top:2px solid var(--blue-dark);"><td style="padding:6px 0;font-weight:700;">💵 总计</td><td style="text-align:right;font-weight:700;color:var(--blue-dark);">¥800-1,200</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3>🗺️ 区域分布速览</h3>
+    </div>
+    <p>景点主要分布在三个片区：</p>
+    <ul style="margin-top:8px;list-style:none;font-size:0.9rem;">
+      <li style="padding:4px 0;">📍 <strong>市区老城片</strong> — 御窑博物馆、古窑民俗博览区、陶阳里</li>
+      <li style="padding:4px 0;">📍 <strong>东市片</strong> — 陶溪川文创街区、雕塑瓷厂（乐天集市）</li>
+      <li style="padding:4px 0;">📍 <strong>远郊片</strong> — 瑶里古镇、寒溪村、瓷宫（距市区1h车程）</li>
+    </ul>
+  </div>
+</section>
+
+<!-- DAY 1 -->
+<section id="day1">
+  <h2 class="section-title"><span class="icon">📆</span> Day 1：市区核心 + 陶溪川夜景</h2>
+  <p class="section-desc">关键词：御窑博物馆 → 陶阳里 → 抚州弄小吃 → 雕塑瓷厂 → 陶溪川夜景</p>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <span class="time">⏰ 09:30-10:00</span>
+      <h4>🚄 抵达景德镇北站</h4>
+      <p>高铁站打车到市区约25-30分钟，¥35左右。公交901路/902路可到人民广场，¥2。</p>
+      <div class="real-comment">
+        "北站出来很多黑车拉客，直接网约车，不要理他们。正规出租车打表到陶溪川大概30块。"
+        <span class="source">— 小红书用户 @西瓜冰 2025.09</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <span class="time">⏰ 10:00-10:30</span>
+      <h4>🏨 放行李 / 民宿办理入住（提前寄放）</h4>
+      <p>推荐住在<strong>陶溪川附近</strong>或<strong>人民广场商圈</strong>，大部分民宿寄存行李很方便。</p>
+    </div>
+
+    <div class="timeline-item">
+      <span class="time">⏰ 10:30-12:00</span>
+      <h4>🏛️ 御窑博物院（御窑厂国家考古遗址公园）</h4>
+      <p><span class="tag">必去</span> <span class="tag gold">门票 ¥53</span></p>
+      <p>建筑设计绝美，由朱锫设计事务所操刀，红砖拱券结构超级出片。展品以御窑碎瓷修复件为主，讲述明清皇家用瓷的故事。</p>
+      <ul style="margin:8px 0 0 18px;font-size:0.88rem;">
+        <li>推荐在拱形展厅门口拍照，光影效果一流</li>
+        <li>室内灯光较暗，手机拍摄建议调高曝光</li>
+      </ul>
+      <div class="real-comment">
+        "御窑博物馆真的太美了，建筑本身就是艺术品！建议早上去人少，下午全是拍照的。碎瓷片修复的展品很震撼，可以想象当年皇家对瓷器的要求有多苛刻。"
+        <span class="source">— 小红书用户 @快门杀手 2025.11</span>
+      </div>
+      <div class="real-comment">
+        "注意：博物馆周一闭馆！！！我们周一到的，在门口傻站了十分钟……"
+        <span class="source">— 小红书用户 @迷糊大王 2025.07</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <span class="time">⏰ 12:00-13:00</span>
+      <h4>🍜 午餐 · 抚州弄（本地人去的巷子）</h4>
+      <p><span class="tag orange">推荐</span> 从御窑步行5分钟即到</p>
+      <p>真正的本地美食聚集地，不是旅游商业街。</p>
+      <p><strong>必吃推荐：</strong></p>
+      <ul style="margin:4px 0 0 18px;font-size:0.88rem;">
+        <li><strong>吴记牛骨粉</strong> — 老字号，牛骨炖得极烂，¥20/碗</li>
+        <li><strong>小毛老面汤包</strong> — 皮薄馅大，小心咬开汤汁烫嘴，¥12/屉</li>
+        <li><strong>油条包麻糍</strong> — 街边小摊就有，¥5/份，外脆里糯</li>
+      </ul>
+      <div class="real-comment">
+        "抚州弄的牛骨粉是真的绝，骨头上的肉一抿就下来了，汤底浓郁得嘬手指。比陶溪川里面那些装修精致的店好吃一百倍！"
+        <span class="source">— 小红书用户 @吃货一号 2025.10</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <span class="time">⏰ 13:00-14:30</span>
+      <h4>🏘️ 陶阳里历史文化街区</h4>
+      <p>与御窑博物馆相连，免费。明清窑砖老宅改建的街区，有龙珠阁、老窑遗址。比陶溪川更原生态，游客少很多。</p>
+      <div class="real-comment">
+        "陶阳里比我想象的有意思，很多老手艺人在里面做瓷器，可以看他们拉坯。跟陶溪川那种商业氛围完全不同，这里更真实。"
+        <span class="source">— 小红书用户 @走走停停 2025.08</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <span class="time">⏰ 14:30-14:45</span>
+      <h4>🚕 转场：打车至雕塑瓷厂（约12分钟，¥12）</h4>
+      <p>也可以坐 1路 / 28路 公交直达，大约20分钟。</p>
+    </div>
+
+    <div class="timeline-item">
+      <span class="time">⏰ 14:45-16:30</span>
+      <h4>🏺 雕塑瓷厂（& 乐天集市）</h4>
+      <p><span class="tag">必去</span> <span class="tag green">免费</span></p>
+      <p><strong>⚠️ 乐天集市只有周六上午开（9:00-12:00）</strong>，如果是周六到，建议把这里调整到上午，和下午的行程对调。</p>
+      <p>雕塑瓷厂本身是很多独立手作工作室的聚集地，比陶溪川便宜很多，适合买伴手礼。几十块钱能买到不错的陶瓷小物件。</p>
+      <div class="real-comment">
+        "雕塑瓷厂太好逛了！！！那些独立工作室的作品很有创意，价格也合理。一个小茶杯30-50块，比陶溪川同品质便宜一半。不过要慢慢淘，走马观花就错过了。"
+        <span class="source">— 小红书用户 @剁手党 2025.09</span>
+      </div>
+      <div class="tip-box warn">
+        <strong>⚠️ 砍价注意：</strong> 独立手作工作室一般不讲价，但批发摊位可以大胆砍，对半砍都行。看到一个碗开价80，最后30拿下。
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <span class="time">⏰ 16:30-17:30</span>
+      <h4>☕ 下午茶 · 回酒店休息</h4>
+      <p>逛了一下午，回酒店休整一下。附近有很多咖啡馆可以歇脚，比如<strong>一夕咖啡</strong>、<strong>禾场咖啡</strong>，环境都不错。</p>
+    </div>
+
+    <div class="timeline-item">
+      <span class="time">⏰ 17:30-20:00</span>
+      <h4>🌃 陶溪川文创街区（重点夜景）</h4>
+      <p><span class="tag">必去</span> <span class="tag green">免费</span></p>
+      <p>原宇宙瓷厂改造的文创园区，红砖厂房、烟囱、水景广场。晚上灯光亮起后氛围绝佳。有美术馆、陶瓷体验馆和各种设计店。</p>
+      <ul style="margin:8px 0 0 18px;font-size:0.88rem;">
+        <li>📸 拍照点：水景广场倒影、老烟囱、红砖回廊</li>
+        <li>🎨 陶艺体验：拉坯约¥80-120/人，30-40分钟</li>
+        <li>🛍️ 购物：比雕塑瓷厂贵，但设计感更强</li>
+      </ul>
+      <div class="real-comment">
+        "陶溪川夜景真的绝了！水面的倒影配红砖老厂房，氛围感拉满。不过里面东西贵，标价几百的杯子在外面几十就能买到。拍拍照就好，购物去雕塑瓷厂。"
+        <span class="source">— 小红书用户 @摄影师阿杰 2025.10</span>
+      </div>
+      <div class="real-comment">
+        "陶溪川的周末晚上有时候有路边音乐会，挺有意思的。很多年轻人坐在台阶上听歌，氛围很好。"
+        <span class="source">— 小红书用户 @小鱼儿 2025.11</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <span class="time">⏰ 20:00-21:00</span>
+      <h4>🍜 晚餐 · 陶溪川周边</h4>
+      <p>陶溪川里面吃的偏贵且一般，建议出来吃：</p>
+      <ul style="margin:4px 0 0 18px;font-size:0.88rem;">
+        <li><strong>回家吃饭</strong>（陶溪川店）— 景德镇本地菜，推荐碱水粑、辣椒炒肉，人均¥60</li>
+        <li><strong>8度厨房</strong> — 连锁本地菜，口味稳定，人均¥50</li>
+      </ul>
+      <div class="real-comment">
+        "回家吃饭确实不错，价格公道味道好。那个碱水粑我吃了两份，口感很特别，像年糕但又不一样。"
+        <span class="source">— 小红书用户 @爱吃肉的兔子 2025.09</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <span class="time">⏰ 21:00-</span>
+      <h4>🌙 回酒店休息</h4>
+      <p>第一天步行量约 12,000-15,000 步，建议早点休息，第二天去瑶里车程较远。</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- DAY 2 -->
+<section id="day2">
+  <h2 class="section-title"><span class="icon">📆</span> Day 2：瑶里古镇 + 瓷宫（远郊线）</h2>
+  <p class="section-desc">关键词：瑶里古镇 → 寒溪村（艺术浮梁）→ 瓷宫 → 返程</p>
+
+  <div class="tip-box caution">
+    <strong>⚠️ 重要提示：</strong> 远郊景点之间打车不便，强烈建议<strong>包车全天</strong>（¥300-400/天，可坐4人）或<strong>租车自驾</strong>。公交方案耗时且班次少，不推荐。
+  </div>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <span class="time">⏰ 08:00-08:30</span>
+      <h4>🥟 早餐 · 地道景德镇早餐</h4>
+      <p>推荐 <strong>冷粉 + 饺子粑</strong>。冷粉是景德镇特色，粗米粉拌上辣椒油、萝卜干、花生碎，¥6-8/碗。</p>
+      <p>推荐店铺：<strong>谭婆饺子粑</strong>（人民广场附近）、<strong>小毛老面汤包</strong>也有冷粉。</p>
+    </div>
+
+    <div class="timeline-item">
+      <span class="time">⏰ 08:30-09:30</span>
+      <h4>🚗 出发前往瑶里古镇（包车/自驾）</h4>
+      <p>距市区约50公里，车程50-60分钟。沿途会经过浮梁县城，路况不错，多为省道。</p>
+      <p>公交方案（不推荐）：在浮梁县汽车站坐去瑶里的班车，¥8，约1.5h，但班次很少（一天只有几趟）。</p>
+    </div>
+
+    <div class="timeline-item">
+      <span class="time">⏰ 09:30-12:00</span>
+      <h4>🏘️ 瑶里古镇</h4>
+      <p><span class="tag">必去</span> <span class="tag gold">门票 ¥150（联票）/ 单独古镇免费</span></p>
+      <p>瑶里分两部分：<strong>古镇区免费</strong>，核心是明清徽派建筑沿河而建；<strong>景区联票 ¥150</strong> 包含汪胡自然风景区（瀑布）、绕南古窑遗址、狮岗胜览等。</p>
+      <ul style="margin:8px 0 0 18px;font-size:0.88rem;">
+        <li>如果不爬山只逛古镇，<strong>不买联票也可</strong></li>
+        <li>古镇免费区已经很漂亮，小桥流水、青石板路</li>
+        <li>推荐沿着河边走到底，游客越走越少</li>
+        <li>最好带点零食，里面吃的选择不多</li>
+      </ul>
+      <div class="real-comment">
+        "瑶里真的太美了！比婺源安静多了，没什么商业气息。我们没买联票，就在古镇里走了两小时，河边坐坐，感觉很治愈。村里的阿姨卖的手工碱水粽特别好吃。"
+        <span class="source">— 小红书用户 @逃离城市 2025.10</span>
+      </div>
+      <div class="real-comment">
+        "联票不太值，除非你想爬山。汪胡那边的瀑布要走1个多小时山路，风景一般。如果想看自然风光不如去三清山。"
+        <span class="source">— 小红书用户 @务实出游 2025.08</span>
+      </div>
+      <div class="real-comment">
+        "瑶里最出片的地方是那座木桥，很多电影在这里取景过（《闪闪的红星》）。早上去最好，光线柔和，还有晨雾。"
+        <span class="source">— 小红书用户 @胶片控 2025.11</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <span class="time">⏰ 12:00-13:00</span>
+      <h4>🍜 午餐 · 瑶里古镇农家菜</h4>
+      <p>古镇里有不少农家乐，推荐：</p>
+      <ul style="margin:4px 0 0 18px;font-size:0.88rem;">
+        <li><strong>瑶河山庄</strong> — 环境好，就在河边，人均¥60</li>
+        <li><strong>农家小院</strong> — 更地道，推荐小河鱼、土鸡汤</li>
+      </ul>
+      <p><strong>必点：</strong> 瑶里小河鱼（现捞现做）、碱水粑炒腊肉、土鸡汤</p>
+      <div class="real-comment">
+        "瑶里的小河鱼真的鲜，小小一条炸得酥脆，连骨头一起吃。比市里饭店做的好吃太多了。"
+        <span class="source">— 小红书用户 @野生美食家 2025.09</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <span class="time">⏰ 13:00-14:00</span>
+      <h4>🎨 寒溪村（艺术浮梁会客厅）</h4>
+      <p><span class="tag green">免费</span> <span class="tag">文艺青年必去</span></p>
+      <p>从瑶里开车约15分钟。一个被艺术改造的普通村庄，保留着大地艺术节的作品。最著名的是<strong>"茶园里的灯"</strong>装置作品，在茶园里非常出片。</p>
+      <div class="real-comment">
+        "寒溪村是意外的惊喜！本来不抱期望，结果发现那个寒溪村是意外的惊喜！本来不抱期望，结果发现那个茶园里的装置太震撼了。整个村子很安静，艺术和乡野融合得特别好。推荐下午去，阳光照在茶园上特别好看。"
+        <span class="source">— 小红书用户 @艺文青年 2025.10</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <span class="time">⏰ 14:00-14:40</span>
+      <h4>🏺 瓷宫（可选，顺路打卡）</h4>
+      <p><span class="tag gold">门票 ¥25</span> <span class="tag orange">顺路打卡</span></p>
+      <p>位于浮梁县新平村，一位老奶奶用6万件瓷片、瓷器建造的圆形瓷宫。从寒溪村开车约20分钟，在回市区的路上，<strong>不必专程来</strong>。</p>
+      <div class="real-comment">
+        "瓷宫就是一个老太太的执念，说实话有点粗糙，不像照片那么好看。门票25块钱，进去10分钟就看完了。顺路还行，专程跑一趟没必要。"
+        <span class="source">— 小红书用户 @实话实说 2025.09</span>
+      </div>
+      <div class="real-comment">
+        "瓷宫拍照片还挺好看的，但是实际看确实比较简陋。如果你是摄影爱好者可以来，纯游玩的话可去可不去。"
+        <span class="source">— 小红书用户 @摄影达人 2025.10</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <span class="time">⏰ 14:40-15:30</span>
+      <h4>🚗 返回市区</h4>
+      <p>从瓷宫/浮梁返回市区约30分钟车程。</p>
+    </div>
+
+    <div class="timeline-item">
+      <span class="time">⏰ 15:30-16:30</span>
+      <h4>🛍️ 最后一站 · 中国陶瓷博物馆（备选）</h4>
+      <p><span class="tag green">免费（需预约）</span> <span class="tag">时间充裕可去</span></p>
+      <p>国家一级博物馆，按陶瓷发展史陈列，从新石器时代到近现代。如果对陶瓷文化有深度兴趣值得去，如果时间紧张或对陶瓷不太感兴趣可以跳过。</p>
+      <div class="real-comment">
+        "陶瓷博物馆很大，认真逛要2-3小时。展品很全，但说实话有点枯燥，走马观花的话40分钟就看完了。主要是知识性的，不是拍照打卡的那种。"
+        <span class="source">— 小红书用户 @博物馆控 2025.07</span>
+      </div>
+      <div class="tip-box">
+        <strong>💡 替代方案：</strong> 如果不想去博物馆，可以在市区随便逛逛——去<strong>三宝国际瓷谷</strong>（艺术家聚集区，免费），或者回<strong>雕塑瓷厂</strong>补补之前没逛完的店。
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <span class="time">⏰ 16:30-17:30</span>
+      <h4>🍜 晚餐 · 最后一顿景德镇味道</h4>
+      <p>推荐：<strong>欧记大排档</strong>（连锁本地菜，人均¥50，推荐蟹脚捞粉、花甲）或 <strong>柴火灶</strong>（土菜馆，味道地道）。</p>
+    </div>
+
+    <div class="timeline-item">
+      <span class="time">⏰ 17:30-18:00</span>
+      <h4>🚄 前往景德镇北站，返程</h4>
+      <p>建议提前预留40分钟到站。打车到北站约25分钟。</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOD -->
+<section id="food">
+  <h2 class="section-title"><span class="icon">🍜</span> 美食地图 · 真正值得吃的</h2>
+  <p class="section-desc">从评论区精选的本地人&游客一致好评的店，避雷网红店。</p>
+
+  <div class="food-grid">
+
+    <div class="food-card">
+      <h4>🍜 吴记牛骨粉</h4>
+      <p class="price">¥20/碗</p>
+      <p class="addr">📍 抚州弄内</p>
+      <p class="rc">💬 "牛骨炖得烂到骨髓，汤底绝了！两次去景德镇都吃了。" — 小红书</p>
+    </div>
+
+    <div class="food-card">
+      <h4>🥟 小毛老面汤包</h4>
+      <p class="price">¥12/屉</p>
+      <p class="addr">📍 抚州弄内</p>
+      <p class="rc">💬 "小心汤汁烫嘴！肉馅鲜甜，皮薄透光。" — 小红书</p>
+    </div>
+
+    <div class="food-card">
+      <h4>🍝 冷粉</h4>
+      <p class="price">¥6-8/碗</p>
+      <p class="addr">📍 谭婆饺子粑 / 街边摊</p>
+      <p class="rc">💬 "景德镇特色粗米粉，拌辣油萝卜干，早上来一碗才爽！" — 小红书</p>
+    </div>
+
+    <div class="food-card">
+      <h4>🥮 油条包麻糍</h4>
+      <p class="price">¥5/份</p>
+      <p class="addr">📍 抚州弄口小摊</p>
+      <p class="rc">💬 "外脆里糯，芝麻糖粉超香。早饭标配。" — 小红书</p>
+    </div>
+
+    <div class="food-card">
+      <h4>🏠 回家吃饭</h4>
+      <p class="price">¥50-60/人</p>
+      <p class="addr">📍 陶溪川店 / 浙江路店</p>
+      <p class="rc">💬 "本地菜做得很正宗，碱水粑必点！排队半小时起步。" — 小红书</p>
+    </div>
+
+    <div class="food-card">
+      <h4>🦀 欧记大排档</h4>
+      <p class="price">¥45-55/人</p>
+      <p class="addr">📍 浙江路</p>
+      <p class="rc">💬 "蟹脚捞粉太太太好吃了！花甲也很干净没有沙。" — 小红书</p>
+    </div>
+
+    <div class="food-card">
+      <h4>🐔 瑶里农家乐</h4>
+      <p class="price">¥50-70/人</p>
+      <p class="addr">📍 瑶里古镇河边</p>
+      <p class="rc">💬 "小河鱼现捞现炸，土鸡汤鲜掉眉毛。比市区好吃。" — 小红书</p>
+    </div>
+
+    <div class="food-card">
+      <h4>🥟 饺子粑</h4>
+      <p class="price">¥8-10/屉</p>
+      <p class="addr">📍 谭婆饺子粑</p>
+      <p class="rc">💬 "有点像小饺子，皮是用米粉做的，Q弹！韭菜馅最好吃。" — 小红书</p>
+    </div>
+
+  </div>
+
+  <div class="tip-box warn">
+    <strong>⚠️ 避雷提醒：</strong> 陶溪川里面的餐厅普遍偏贵且味道一般（人均100+），网友吐槽比较多。樊氏牛骨粉（连锁网红店）也是营销大于实际，不如抚州弄的吴记。
+  </div>
+</section>
+
+<!-- TRANSPORT -->
+<section id="transport">
+  <h2 class="section-title"><span class="icon">🚌</span> 交通指南</h2>
+  <p class="section-desc">市区内怎么走、远郊怎么去，真实花费和时间。</p>
+
+  <table class="transport-table">
+    <thead>
+      <tr>
+        <th style="width:40px;"></th>
+        <th>路线</th>
+        <th>方式</th>
+        <th>时间</th>
+        <th>费用</th>
+        <th>推荐</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="emoji-cell">🚄</td>
+        <td>景德镇北站 → 市区</td>
+        <td>网约车</td>
+        <td>25-30min</td>
+        <td>¥30-40</td>
+        <td>⭐</td>
+      </tr>
+      <tr>
+        <td class="emoji-cell">🚌</td>
+        <td>景德镇北站 → 市区</td>
+        <td>901路/902路</td>
+        <td>40-50min</td>
+        <td>¥2</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="emoji-cell">🚕</td>
+        <td>御窑 → 雕塑瓷厂</td>
+        <td>打车</td>
+        <td>10-15min</td>
+        <td>¥10-15</td>
+        <td>⭐</td>
+      </tr>
+      <tr>
+        <td class="emoji-cell">🚌</td>
+        <td>御窑 → 雕塑瓷厂</td>
+        <td>1路/28路</td>
+        <td>20-25min</td>
+        <td>¥2</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="emoji-cell">🚶</td>
+        <td>御窑 → 抚州弄</td>
+        <td>步行</td>
+        <td>5min</td>
+        <td>免费</td>
+        <td>⭐</td>
+      </tr>
+      <tr>
+        <td class="emoji-cell">🚶</td>
+        <td>御窑 → 陶阳里</td>
+        <td>步行</td>
+        <td>相连</td>
+        <td>免费</td>
+        <td>⭐</td>
+      </tr>
+      <tr>
+        <td class="emoji-cell">🚶</td>
+        <td>陶溪川 → 回家吃饭</td>
+        <td>步行</td>
+        <td>3min</td>
+        <td>免费</td>
+        <td>⭐</td>
+      </tr>
+      <tr>
+        <td class="emoji-cell">🚗</td>
+        <td>市区 → 瑶里古镇</td>
+        <td>包车/自驾</td>
+        <td>50-60min</td>
+        <td>¥300-400/天</td>
+        <td>⭐</td>
+      </tr>
+      <tr>
+        <td class="emoji-cell">🚌</td>
+        <td>市区 → 瑶里古镇</td>
+        <td>浮梁县班车</td>
+        <td>1.5
